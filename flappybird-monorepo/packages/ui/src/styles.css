@@ -37,6 +37,11 @@ body {
   overflow: hidden;
   user-select: none;
   -webkit-user-select: none;
+  /* 移动端适配：禁止双击缩放 / 长按菜单 / 橡皮筋滚动，并去掉点击高亮 */
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  overscroll-behavior: none;
 }
 
 #root {
@@ -54,6 +59,8 @@ body {
   aspect-ratio: 288 / 512;
   max-width: 96vw;
   overflow: hidden;
+  /* 画布区域禁止浏览器手势（滚动 / 缩放），保证触控全部交给 Phaser */
+  touch-action: none;
   box-shadow:
     0 0 0 4px #0a141b,
     0 0 0 6px #2c4652,
@@ -93,8 +100,9 @@ body {
 
 .flappy-ui__corner {
   position: absolute;
-  top: 10px;
-  right: 10px;
+  /* 移动端刘海屏安全区：至少 10px，与系统状态栏/圆角保持距离 */
+  top: max(10px, env(safe-area-inset-top));
+  right: max(10px, env(safe-area-inset-right));
   display: flex;
   gap: 8px;
   pointer-events: auto;
@@ -494,5 +502,30 @@ body {
 
   .pixel-btn {
     transition: none;
+  }
+}
+
+/* ---------- 移动端（窄屏）适配：铺满视口、去掉边框装饰、避开安全区 ---------- */
+
+@media (max-width: 600px) {
+  #root {
+    padding: 0;
+  }
+
+  .flappy-stage {
+    /* 竖屏下按 9:16 撑满可用空间：宽 = min(视口宽, 视口高 × 288/512) */
+    width: min(100vw, calc(100dvh * 288 / 512));
+    height: auto;
+    max-width: none;
+    aspect-ratio: 288 / 512;
+    box-shadow: none;
+  }
+
+  .start-layout {
+    padding: max(20px, env(safe-area-inset-top)) 16px 20.5%;
+  }
+
+  .panel {
+    width: min(84%, 260px);
   }
 }
