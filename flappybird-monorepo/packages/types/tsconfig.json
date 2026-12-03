@@ -1,0 +1,4 @@
+{
+  "extends": "@flappy/tsconfig/base.json",
+  "include": ["src"]
+}
