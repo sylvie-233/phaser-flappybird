@@ -1,0 +1,38 @@
+{
+  "name": "@flappy/ui",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "像素小鸟 React 覆盖层 UI：HUD、开始/暂停/结束面板与像素风样式",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./src/index.ts"
+    },
+    "./styles.css": "./src/styles.css"
+  },
+  "files": ["src"],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "clean": "rimraf .turbo",
+    "lint": "eslint . --max-warnings 0"
+  },
+  "dependencies": {
+    "@flappy/core": "workspace:*",
+    "@flappy/types": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@flappy/eslint-config": "workspace:*",
+    "@flappy/tsconfig": "workspace:*",
+    "@types/react": "^19.0.7",
+    "eslint": "^9.18.0",
+    "react": "^19.0.0",
+    "rimraf": "^6.0.1",
+    "typescript": "^5.7.3"
+  }
+}

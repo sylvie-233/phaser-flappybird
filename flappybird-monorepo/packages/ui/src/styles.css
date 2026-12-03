@@ -1,0 +1,484 @@
+/* ==========================================================================
+   像素小鸟 · 共享样式（Web 与 Desktop 共用）
+   - 页面外壳与游戏舞台
+   - React 覆盖层：HUD、角落按钮、开始/暂停/结束面板
+   - 像素风按钮与奖牌
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+  --font-ui: 'Zpix', 'Unifont', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;
+  --ink: #3f2a14;
+  --paper: #fdf3d3;
+  --paper-deep: #f3e4b4;
+  --gold: #ffd93b;
+  --green: #73bf2e;
+  --green-dark: #4f8f16;
+  --shadow: rgba(24, 12, 2, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-ui);
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 50% 16%, #1e3d4e 0%, #0e1f2a 70%),
+    #0e1f2a;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#root {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+/* ---------- 游戏舞台 ---------- */
+
+.flappy-stage {
+  position: relative;
+  height: min(92vh, 860px);
+  aspect-ratio: 288 / 512;
+  max-width: 96vw;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 4px #0a141b,
+    0 0 0 6px #2c4652,
+    0 26px 60px rgba(0, 0, 0, 0.55);
+}
+
+.flappy-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.flappy-canvas canvas {
+  display: block;
+  margin: 0 auto;
+}
+
+/* ---------- React 覆盖层 ---------- */
+
+.flappy-ui {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.flappy-ui[data-phase='paused']::before,
+.flappy-ui[data-phase='gameover']::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 26, 34, 0.42);
+}
+
+.flappy-ui__corner {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  gap: 8px;
+  pointer-events: auto;
+  z-index: 5;
+}
+
+.corner-btn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-ui);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink);
+  background: rgba(253, 243, 211, 0.92);
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+  box-shadow: 0 3px 0 var(--shadow);
+  cursor: pointer;
+}
+
+.corner-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--shadow);
+}
+
+.icon-pause {
+  position: relative;
+  display: inline-block;
+  width: 10px;
+  height: 12px;
+}
+
+.icon-pause::before,
+.icon-pause::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--ink);
+}
+
+.icon-pause::before {
+  left: 0;
+}
+
+.icon-pause::after {
+  right: 0;
+}
+
+.icon-sound {
+  position: relative;
+  line-height: 1;
+}
+
+.corner-btn--muted .icon-sound::after {
+  content: '';
+  position: absolute;
+  left: -5px;
+  right: -5px;
+  top: 50%;
+  height: 3px;
+  background: #d23a2a;
+  transform: rotate(-45deg);
+}
+
+/* ---------- HUD 分数 ---------- */
+
+.score-hud {
+  position: absolute;
+  top: 24px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 44px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #fff;
+  text-shadow:
+    -3px 0 0 var(--ink),
+    3px 0 0 var(--ink),
+    0 -3px 0 var(--ink),
+    0 3px 0 var(--ink),
+    0 6px 0 rgba(63, 42, 20, 0.4);
+  animation: hud-pop 180ms ease-out;
+  z-index: 4;
+}
+
+@keyframes hud-pop {
+  0% {
+    transform: scale(1.4);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* ---------- 开始页布局：标题在顶、按钮在底，中间露出待机小鸟 ---------- */
+
+.start-layout {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  /* 底部留出地面高度（96/512 ≈ 18.75%），使按钮和提示浮在草地上方 */
+  padding: 26px 16px 20.5%;
+  text-align: center;
+  /* 除按钮外全部点击穿透到画布，实现「点击任意处开始」 */
+  pointer-events: none;
+}
+
+.start-layout__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.start-layout__foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.start-btn {
+  width: 196px;
+  pointer-events: auto;
+}
+
+.start-layout .panel-hint {
+  pointer-events: none;
+}
+
+/* ---------- 面板 ---------- */
+
+.panel {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: min(78%, 238px);
+  padding: 22px 18px 20px;
+  text-align: center;
+  background: var(--paper);
+  border: 4px solid var(--ink);
+  border-radius: 14px;
+  box-shadow:
+    0 8px 0 var(--shadow),
+    inset 0 -6px 0 var(--paper-deep);
+  /* 面板本体不拦截点击：点卡片任意处 = 点画布（暂停时点任意处继续、结算时无副作用） */
+  pointer-events: none;
+  animation: panel-in 240ms cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+
+.panel .pixel-btn {
+  pointer-events: auto;
+}
+
+@keyframes panel-in {
+  from {
+    transform: translateY(14px) scale(0.92);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.game-title {
+  margin: 2px 0 0;
+  font-size: 40px;
+  font-weight: 900;
+  letter-spacing: 4px;
+  color: var(--gold);
+  text-shadow:
+    -3px 0 0 var(--ink),
+    3px 0 0 var(--ink),
+    0 -3px 0 var(--ink),
+    0 3px 0 var(--ink),
+    0 7px 0 rgba(63, 42, 20, 0.4);
+}
+
+.game-name {
+  margin: -2px 0 0;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 6px;
+  opacity: 0.6;
+}
+
+.panel-best {
+  margin: 2px 0;
+  font-size: 14px;
+}
+
+.panel-best strong {
+  font-size: 20px;
+  color: #b96a12;
+}
+
+.panel-hint {
+  margin: 0;
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.panel-hint--dim {
+  opacity: 0.5;
+}
+
+.panel-title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-shadow: 0 3px 0 rgba(63, 42, 20, 0.18);
+}
+
+.new-best {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  color: #d9530f;
+  animation: best-blink 900ms steps(2, jump-none) infinite;
+}
+
+@keyframes best-blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* ---------- 结算成绩 ---------- */
+
+.result {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+}
+
+.medal {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+  height: 62px;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  box-shadow:
+    inset 0 -6px 0 rgba(0, 0, 0, 0.16),
+    0 3px 0 rgba(24, 12, 2, 0.25);
+}
+
+.medal__label {
+  padding: 0 2px;
+}
+
+.medal--none {
+  color: rgba(63, 42, 20, 0.4);
+  background: #e8dcb4;
+}
+
+.medal--bronze {
+  color: #fff8e8;
+  background: linear-gradient(160deg, #e0a05f, #b06e2f);
+}
+
+.medal--silver {
+  color: #3f5560;
+  background: linear-gradient(160deg, #eef3f6, #aebec9);
+}
+
+.medal--gold {
+  color: #6b4a00;
+  background: linear-gradient(160deg, #ffe66d, #d9a012);
+}
+
+.medal--platinum {
+  color: #205b6b;
+  background: linear-gradient(160deg, #d9fbff, #7fd3e8);
+}
+
+.result__scores {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+}
+
+.result__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 112px;
+  font-size: 13px;
+}
+
+.result__row strong {
+  font-size: 18px;
+}
+
+/* ---------- 像素按钮 ---------- */
+
+.pixel-btn {
+  width: 100%;
+  padding: 10px 12px;
+  font-family: var(--font-ui);
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #fff;
+  background: var(--green);
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  box-shadow:
+    0 5px 0 var(--green-dark),
+    0 8px 0 rgba(24, 12, 2, 0.35);
+  text-shadow: 0 2px 0 rgba(24, 12, 2, 0.35);
+  cursor: pointer;
+  transition:
+    transform 40ms ease,
+    box-shadow 40ms ease;
+}
+
+.pixel-btn:hover {
+  filter: brightness(1.06);
+}
+
+.pixel-btn:active {
+  transform: translateY(3px);
+  box-shadow:
+    0 2px 0 var(--green-dark),
+    0 4px 0 rgba(24, 12, 2, 0.3);
+}
+
+.pixel-btn:focus-visible {
+  outline: 3px dashed #2c7dd2;
+  outline-offset: 2px;
+}
+
+.pixel-btn--gold {
+  background: #f2b73c;
+  box-shadow:
+    0 5px 0 #b8801c,
+    0 8px 0 rgba(24, 12, 2, 0.35);
+}
+
+.pixel-btn--gold:active {
+  box-shadow:
+    0 2px 0 #b8801c,
+    0 4px 0 rgba(24, 12, 2, 0.3);
+}
+
+.pixel-btn--ghost {
+  color: var(--ink);
+  background: #f6e8c2;
+  text-shadow: none;
+  box-shadow:
+    0 5px 0 #cdb98a,
+    0 8px 0 rgba(24, 12, 2, 0.3);
+}
+
+.pixel-btn--ghost:active {
+  box-shadow:
+    0 2px 0 #cdb98a,
+    0 4px 0 rgba(24, 12, 2, 0.25);
+}

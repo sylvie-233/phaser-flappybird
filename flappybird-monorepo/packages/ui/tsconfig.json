@@ -1,0 +1,7 @@
+{
+  "extends": "@flappy/tsconfig/library.json",
+  "compilerOptions": {
+    "jsx": "react-jsx"
+  },
+  "include": ["src"]
+}
