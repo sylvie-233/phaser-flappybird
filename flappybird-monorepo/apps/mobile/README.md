@@ -38,6 +38,9 @@ APK 输出：`android/app/build/outputs/apk/debug/app-debug.apk`
 
 ## 注意
 
+- 构建加速（国内网络）：`android/gradle/wrapper/gradle-wrapper.properties` 的 Gradle 分发包使用
+  **腾讯云镜像**（mirrors.cloud.tencent.com）；根 `android/build.gradle` 的 Maven 仓库优先使用
+  **阿里云镜像**（google / public / gradle-plugin），官方源兜底。海外网络可自行改回官方源。
 - 移动端适配在 `@flappy/ui` 的样式层完成（`viewport-fit=cover`、安全区、`touch-action`、竖屏 9:16 布局），
   触控输入由 Phaser 的 pointerdown 统一处理，无需额外代码。
 - 每次改动 Web 代码后都要 `pnpm mobile:sync`，否则 APK 里仍是旧资源。
