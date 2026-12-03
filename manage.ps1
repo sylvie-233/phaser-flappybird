@@ -19,7 +19,7 @@
       build:desktop 仅构建桌面 package 目录（apps/desktop/out/）
       make          构建 NSIS 简体中文安装包（仅 Windows）→ apps/desktop/out/make/nsis/
       preview       构建 Web 后本地预览产物（http://localhost:4173）
-      test          运行 @flappy/core 单元测试（Vitest）
+      test          运行 core / game 的 vitest 单元测试
       typecheck     全仓 TypeScript 检查
       lint          全仓 ESLint（--max-warnings 0）
       clean         清理构建产物（dist / out / .vite / .turbo）

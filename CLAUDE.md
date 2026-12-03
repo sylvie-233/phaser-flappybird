@@ -41,7 +41,7 @@ pnpm build                      # turbo 构建全部包 + Web 产物 + 桌面 pa
 pnpm build:web                  # 仅 Web 静态站点（apps/web/dist）
 pnpm build:desktop              # 仅桌面 package（apps/desktop/out/）
 pnpm make                       # NSIS 安装包（仅 Windows 可出包）→ apps/desktop/out/make/nsis/
-pnpm test                       # 仅 @flappy/core 有 vitest 用例
+pnpm test                       # core / game 的 vitest 用例
 pnpm typecheck                  # 全仓 tsc --noEmit
 pnpm lint                       # 全仓 ESLint（--max-warnings 0）
 pnpm clean                      # 清理产物
@@ -70,7 +70,7 @@ python3 scripts/generate-icons.py       # 写入 apps/desktop/assets/icon*
 - 命令（UI → 游戏）：`start` / `flap` / `pause` / `resume` / `restart` / `back-to-idle` / `set-muted`；
 - 状态（游戏 → UI）：不可变快照 `phase` / `score` / `best` / `isNewBest` / `muted`，经 `useSyncExternalStore` 触发重渲染；
 - `GameBridge` 负责 localStorage 持久化：`flappy.best-score`、`flappy.muted`；
-- 键盘（空格 / ↑ / P / M / R / Enter）在 `GameScene` 统一处理并转换成 bridge 命令；开始页除按钮外整层 `pointer-events: none` 穿透到画布，实现「点击任意处开始」。
+- 键盘（空格 / ↑ / P / M / R / Enter）在 `GameScene` 统一处理并转换成 bridge 命令；窗口失焦 / 页面切后台会自动暂停（死亡坠落阶段不打断）；开始页除按钮外整层 `pointer-events: none` 穿透到画布，实现「点击任意处开始」；指针只响应左键 / 触摸。
 
 **坐标与尺寸**：设计分辨率 288×512，`Scale.FIT` 整体缩放；所有逻辑坐标使用设计像素，参数集中在 `packages/core/src/constants.ts`（重力、拍翅速度、管道缺口/速度/间距、判定盒容错等）。地面高 96，可飞行区 416。
 
@@ -99,4 +99,5 @@ python3 scripts/generate-icons.py       # 写入 apps/desktop/assets/icon*
 ## 测试与验证
 
 - `@flappy/core` 有 vitest 单测（15 项）：重力/拍翅/落地死亡、管道碰撞与 dying 流程、计分、同种子确定性、缺口范围、机器人自动通关、掉帧子步长防击穿等。改动物理参数后跑 `pnpm --filter @flappy/core test`。
-- 渲染层没有单测；建议用 Playwright 对真实构建产物做冒烟验证（启动、自动拍翅得分、结算、最高分持久化），页面内可借助 `__flappyScene` 驱动机器人。
+- `@flappy/game` 的 `GameBridge` 有 vitest 单测（12 项）：状态迁移守卫、命令下发、最高分 / 静音持久化、存储异常兜底、快照不可变与订阅去重。改动 bridge 后跑 `pnpm --filter @flappy/game test`。
+- 渲染层没有 UI 单测；建议用 Playwright 对真实构建产物做冒烟验证（启动、自动拍翅得分、结算、最高分持久化、失焦自动暂停），页面内可借助 `__flappyScene` 驱动机器人。
