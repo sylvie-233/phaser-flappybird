@@ -16,7 +16,7 @@
       status        查看环境、依赖与构建产物状态，并列出常用命令
       install       安装全部工作区依赖（首次安装会下载 Electron 二进制）
       dev           启动 Web 开发服务器（Vite，http://localhost:5173）
-      dev:desktop   构建共享包后启动 Electron（Forge + Vite HMR）
+      dev:desktop   启动 Electron（Forge + Vite HMR）
       build         全量构建（共享包 + Web + 桌面 package 目录）
       build:web     仅构建 Web 静态站点（apps/web/dist）
       build:desktop 仅构建桌面 package 目录（apps/desktop/out/）
@@ -256,7 +256,7 @@ switch ($Action) {
 
     'dev:desktop' {
         Assert-DependenciesInstalled
-        Write-Host '构建共享包并启动 Electron（Forge + Vite HMR，Ctrl+C 结束）...' -ForegroundColor Cyan
+        Write-Host '启动 Electron（Forge + Vite HMR，Ctrl+C 结束）...' -ForegroundColor Cyan
         Invoke-InteractivePnpm -PnpmArgs @('run', 'dev:desktop')
     }
 

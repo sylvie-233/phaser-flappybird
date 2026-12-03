@@ -52,12 +52,12 @@ pnpm mobile:android             # 同步后打开 Android Studio
 pnpm mobile:apk:debug           # 同步后构建 debug APK（需 JDK 21 + Android SDK）
 ```
 
-单包操作（turbo 会自动处理依赖构建）：
+单包操作（所有共享包均为源码直出，无构建顺序依赖）：
 
 ```bash
 pnpm --filter @flappy/core test
-pnpm --filter @flappy/core build        # types/core 读取 dist，改源码后必须重建
 pnpm --filter @flappy/web dev
+pnpm --filter @flappy/web build          # 直接 vite build 即可
 pnpm --filter @flappy/desktop start
 ```
 
@@ -97,7 +97,7 @@ python3 scripts/generate-icons.py       # 写入 apps/desktop/assets/icon*
 ## 代码约定
 
 - 全仓 ESM；`packages/tsconfig/base.json` 开启 `strict`、`noUncheckedIndexedAccess`、`noImplicitOverride`、`noUnusedLocals/Parameters`、`verbatimModuleSyntax`；类型导入用 `import type`。
-- `types` / `core` 用 tsup 构建到 `dist/`，apps 读取 dist；`game` / `ui` 是源码直出包（无 build 脚本，exports 指向 `src/index.ts`），由各端 Vite 直接编译，以便 `*.png` 资源导入与 HMR 生效。
+- `types` / `core` / `game` / `ui` 全部为**源码直出包**（`exports` 指向 `src/index.ts`，无 build 脚本、无 dist），由各端 Vite 直接编译，`*.png` 资源导入与 HMR 均依赖这一设定；修改共享包源码即刻生效，不存在「忘记重建 dist」的问题。
 - ESLint flat config：基础包用 `@flappy/eslint-config/base`，React 端用 `@flappy/eslint-config/react`；每个包 `eslint . --max-warnings 0`，另有 Prettier。
 - 注释、UI 文案、提交信息都用中文；类型 / 接口 / 标识符用英文。
 - UI 层禁止直接 import Phaser：需要新增交互时，扩展 `@flappy/types` 的命令与 `GameController` 接口，在 `GameBridge` 与 `GameScene` 两侧实现。
