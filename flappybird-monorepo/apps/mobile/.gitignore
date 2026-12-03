@@ -1,0 +1,7 @@
+# Capacitor 同步产物与原生构建缓存
+node_modules/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/capacitor-cordova-android-plugins/

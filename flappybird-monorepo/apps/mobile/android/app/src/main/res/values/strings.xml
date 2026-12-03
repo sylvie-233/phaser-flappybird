@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">像素小鸟</string>
+    <string name="title_activity_main">像素小鸟</string>
+    <string name="package_name">cc.sylvie.flappybird</string>
+    <string name="custom_url_scheme">cc.sylvie.flappybird</string>
+</resources>
