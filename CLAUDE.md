@@ -7,7 +7,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - Git 根目录是 `phaser-flappybird/`，实际代码都在 `flappybird-monorepo/`（pnpm workspace + Turborepo）。
 - `flappybird-monorepo/apps/`：
   - `web`：Vite 8 + React 19 Web 端；
-  - `desktop`：Electron Forge 8 桌面端（Vite 插件 + NSIS 简体中文安装向导）。
+  - `desktop`：Electron Forge 8 桌面端（Vite 插件 + NSIS 简体中文安装向导）；
+  - `mobile`：Capacitor 8 Android 工程，`webDir` 指向 `../web/dist`，复用同一套 Web 构建产物（不重复实现 UI）。
 - `flappybird-monorepo/packages/`：
   - `core`：确定性游戏模拟内核（物理 / 管道 / 碰撞 / 计分），无 DOM、无 Phaser 依赖，附 vitest 单测；
   - `game`：Phaser 4 表现层（场景、PNG 素材加载、WebAudio 合成音效、GameBridge 状态桥）；
@@ -16,7 +17,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
   - `tsconfig` / `eslint-config`：共享 TS 与 ESLint 平面配置。
 - `packages/game/assets/`：游戏素材 PNG（小鸟三帧、管道、地面、云、天空、城市），由脚本生成、文件入库，可用任意像素画工具直接修改。
 - `apps/desktop/assets/`：应用图标（`icon.png` / `icon.ico` / `icon-256.png`）。
-- `scripts/`：`generate-assets.py`（生成游戏素材）、`generate-icons.py`（生成应用图标）。
+- `apps/mobile/assets/`：Android 打包图标与闪屏源图（1024 / 2732），由脚本生成后经 `capacitor-assets` 产出各密度资源。
+- `scripts/`：`generate-assets.py`（生成游戏素材）、`generate-icons.py`（生成应用图标）、`generate-mobile-assets.py`（生成移动端图标与闪屏）。
 - `docs/`（仓库根）：界面截图（`docs/screenshots/`，README 引用）与爱发电赞助二维码。
 - 根目录 `manage.ps1`：PowerShell 7 本地运维脚本，封装 install / dev / build / make / test / 素材生成等操作（`pwsh ./manage.ps1 status` 查看环境状态）。
 
@@ -45,6 +47,9 @@ pnpm test                       # core / game 的 vitest 用例
 pnpm typecheck                  # 全仓 tsc --noEmit
 pnpm lint                       # 全仓 ESLint（--max-warnings 0）
 pnpm clean                      # 清理产物
+pnpm mobile:sync                # 构建 Web 产物并同步到 Android 工程（需 Node ≥ 22）
+pnpm mobile:android             # 同步后打开 Android Studio
+pnpm mobile:apk:debug           # 同步后构建 debug APK（需 JDK 21 + Android SDK）
 ```
 
 单包操作（turbo 会自动处理依赖构建）：
@@ -76,6 +81,8 @@ python3 scripts/generate-icons.py       # 写入 apps/desktop/assets/icon*
 
 **素材**：PNG 存放在 `packages/game/assets/`，`BootScene` 通过 `import xxx from '../../assets/x.png'`（Vite 资源 URL）拿到地址后 `this.load.image(key, url)` 注册；新增或替换素材需同时更新 `boot-scene.ts` 与 `generate-assets.py` 中的绘制逻辑。小鸟是 17×12 像素矩阵按 2 倍绘制（34×24）；管道管身 52 宽、管帽 58×26；地面 24×96 平铺；城市 288×84；天空 288×512；云 288×48。
 
+**移动端（Capacitor）**：`apps/mobile` 仅是壳工程——`capacitor.config.ts` 的 `webDir` 指向 `../web/dist`，界面与逻辑全部复用 Web。移动适配只发生在两处：`apps/web/index.html` 的 viewport（`viewport-fit=cover`、禁缩放）与 `@flappy/ui/styles.css`（安全区、`touch-action:none`、≤600px 竖屏 9:16 铺满的媒体查询）；触控由 Phaser 的 `pointerdown` 统一处理。Android 工程 `apps/mobile/android/` 已入库（`android/` 内自带 .gitignore 忽略构建产物与 `capacitor-cordova-android-plugins`），Manifest 已锁定 `screenOrientation="portrait"`。改完 Web 代码必须 `pnpm mobile:sync` 重新同步；出包用 Android Studio 或 `pnpm mobile:apk:debug`（跨平台 Gradle 包装脚本见 `apps/mobile/scripts/gradle.mjs`）。
+
 **音效**：`packages/game/src/audio.ts` 用 WebAudio 现场合成（拍翅/得分/撞击/坠落/嗖声），无音频文件；静音状态从 bridge 快照读取。
 
 **Phaser 4 与 Phaser 3 的差异**（不要凭 3.x 经验改代码）：
@@ -94,7 +101,8 @@ python3 scripts/generate-icons.py       # 写入 apps/desktop/assets/icon*
 - ESLint flat config：基础包用 `@flappy/eslint-config/base`，React 端用 `@flappy/eslint-config/react`；每个包 `eslint . --max-warnings 0`，另有 Prettier。
 - 注释、UI 文案、提交信息都用中文；类型 / 接口 / 标识符用英文。
 - UI 层禁止直接 import Phaser：需要新增交互时，扩展 `@flappy/types` 的命令与 `GameController` 接口，在 `GameBridge` 与 `GameScene` 两侧实现。
-- 本项目不做移动端触控适配（明确不需要）；桌面窗口默认 480×800。
+- 移动端不重复实现界面：只通过样式适配（安全区 / 触控 / 竖屏），新增页面或组件放在 `@flappy/ui` 以便三端共享。
+- 桌面窗口默认 480×800；Android 锁定竖屏。
 
 ## 测试与验证
 

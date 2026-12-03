@@ -7,6 +7,7 @@
 ## 功能特性
 
 - **双端同源**：Web（Vite 静态站点）与 Desktop（Electron + NSIS 安装包）共享全部游戏与 UI 代码。
+- **移动端**：竖屏触控与安全区适配，`apps/mobile` 提供 Capacitor 8 Android 工程（复用 Web 构建产物），可直接打包 APK。
 - **分层架构**：`@flappy/core` 确定性模拟内核、`@flappy/game` Phaser 表现层、`@flappy/ui` React 覆盖层，经 `GameBridge` 双向通信，互不直接依赖。
 - **像素素材**：小鸟三帧 / 管道 / 地面 / 云 / 城市 / 天空为入库 PNG，可用任意像素工具替换，也可运行脚本重新生成。
 - **合成音效**：拍翅、得分、撞击、坠落、开局嗖声由 WebAudio 实时合成，零音频文件，支持静音（M）。
@@ -21,11 +22,18 @@
 | --- | --- |
 | ![开始页](docs/screenshots/start.png) | ![结算](docs/screenshots/gameover.png) |
 
+### 移动端（竖屏触控适配）
+
+| 开始页 | 游玩 |
+| --- | --- |
+| ![移动端开始页](docs/screenshots/mobile-start.png) | ![移动端游玩](docs/screenshots/mobile-play.png) |
+
 ## 技术栈
 
 - **游戏世界**：Phaser 4（`Scale.FIT` 288×512 逻辑分辨率，`pixelArt`）
 - **UI**：React 19、`useSyncExternalStore`、手写像素风 CSS
 - **桌面端**：Electron 45、Electron Forge 8（Vite 插件）、NSIS 简体中文安装向导
+- **移动端**：Capacitor 8（Android），复用 Web 构建产物
 - **Web**：Vite 8
 - **共享包**：`@flappy/types`、`@flappy/core`（tsup → dist）、`@flappy/game` / `@flappy/ui`（源码直出）
 - **工程**：pnpm workspace + Turborepo、TypeScript strict、Vitest、ESLint 9、Prettier
@@ -37,7 +45,11 @@ cd flappybird-monorepo
 pnpm install        # .npmrc 已配置国内镜像（npm 源 + Electron 二进制）
 pnpm dev            # Web 开发 → http://localhost:5173
 pnpm dev:desktop    # 桌面端开发
+pnpm mobile:sync    # 构建并同步 Android 工程（移动端需 Node ≥ 22）
+pnpm mobile:android # 同步后打开 Android Studio
 ```
+
+移动端出包需要 **JDK 21** 与 **Android Studio / Android SDK**；仿真器（如雷电）可直接 `adb install` debug APK 测试。
 
 常用命令：
 
@@ -46,6 +58,7 @@ pnpm dev:desktop    # 桌面端开发
 | `pnpm build:web` | 构建 Web 静态站点（`apps/web/dist`） |
 | `pnpm build:desktop` | 构建桌面 package（`apps/desktop/out/`） |
 | `pnpm make` | NSIS 安装包（仅 Windows）→ `apps/desktop/out/make/nsis/` |
+| `pnpm mobile:apk:debug` | 构建 debug APK（`apps/mobile/android/app/build/outputs/apk/debug/`） |
 | `pnpm test` / `pnpm typecheck` / `pnpm lint` | 单测 / 类型检查 / ESLint |
 
 也可以使用根目录运维脚本：`pwsh ./manage.ps1 dev`（支持 `install / build / make / preview / assets / icons` 等子命令，`pwsh ./manage.ps1 status` 查看环境状态）。
@@ -59,7 +72,8 @@ phaser-flappybird/
 ├── flappybird-monorepo/
 │   ├── apps/
 │   │   ├── web/              # Vite + React Web 端
-│   │   └── desktop/          # Electron Forge 桌面端（NSIS 打包、应用图标）
+│   │   ├── desktop/          # Electron Forge 桌面端（NSIS 打包、应用图标）
+│   │   └── mobile/           # Capacitor 8 Android 工程（复用 web 构建产物）
 │   ├── packages/
 │   │   ├── core/             # 确定性游戏内核（物理 / 管道 / 碰撞 / 计分）+ 单测
 │   │   ├── game/             # Phaser 表现层：场景、PNG 素材、合成音效、GameBridge

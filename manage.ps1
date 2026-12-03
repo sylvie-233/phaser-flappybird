@@ -1,10 +1,13 @@
 <#
 .SYNOPSIS
-    像素小鸟 · Flappy Bird 本地运维脚本（pnpm + Turborepo monorepo，Web + Electron）。
+    像素小鸟 · Flappy Bird 本地运维脚本（pnpm + Turborepo monorepo，Web + Electron + Android）。
 
 .DESCRIPTION
     封装 flappybird-monorepo 的常用操作：安装依赖、开发（Web / 桌面端）、构建、
     打 NSIS 安装包、单测 / 类型检查 / ESLint、清理产物，以及素材与图标重新生成。
+
+    移动端：apps/mobile 用 Capacitor 9 封装 Web 构建产物，mobile:* 动作负责同步与出包
+    （打包 APK 需要 JDK 21 与 Android Studio / Android SDK）。
 
     依赖均已配置国内镜像（flappybird-monorepo/.npmrc 中的 npm 源与 electron_mirror）。
 
@@ -25,6 +28,9 @@
       clean         清理构建产物（dist / out / .vite / .turbo）
       assets        重新生成游戏素材 PNG（packages/game/assets/）
       icons         重新生成应用图标（apps/desktop/assets/）
+      mobile:sync   构建 Web 产物并同步到 Android 工程（cap sync android）
+      mobile:android 同步后打开 Android Studio（首次在这里完成 Gradle Sync）
+      mobile:apk:debug 同步后构建 debug APK（需要 JDK 21 与 Android SDK）
 
 .PARAMETER PythonExe
     assets / icons 使用的 Python 可执行文件名，默认自动探测 python / py / python3。
@@ -56,7 +62,8 @@ param(
     [Parameter(Position = 0)]
     [ValidateSet(
         'status', 'install', 'dev', 'dev:desktop', 'build', 'build:web', 'build:desktop',
-        'make', 'preview', 'test', 'typecheck', 'lint', 'clean', 'assets', 'icons'
+        'make', 'preview', 'test', 'typecheck', 'lint', 'clean', 'assets', 'icons',
+        'mobile:sync', 'mobile:android', 'mobile:apk:debug'
     )]
     [string]$Action = 'status',
 
@@ -344,5 +351,25 @@ switch ($Action) {
         Write-Host '重新生成应用图标（apps/desktop/assets/icon*）...' -ForegroundColor Cyan
         Invoke-PythonScript -RelativeScript 'scripts/generate-icons.py'
         Write-Host '图标已更新。' -ForegroundColor Green
+    }
+
+    'mobile:sync' {
+        Assert-DependenciesInstalled
+        Write-Host '构建 Web 产物并同步到 Android 工程（apps/mobile/android）...' -ForegroundColor Cyan
+        Invoke-Pnpm -PnpmArgs @('run', 'mobile:sync')
+        Write-Host '同步完成。可用 pwsh ./manage.ps1 mobile:android 打开 Android Studio。' -ForegroundColor Green
+    }
+
+    'mobile:android' {
+        Assert-DependenciesInstalled
+        Write-Host '同步并打开 Android Studio（需要 JDK 21 与 Android SDK）...' -ForegroundColor Cyan
+        Invoke-InteractivePnpm -PnpmArgs @('run', 'mobile:android')
+    }
+
+    'mobile:apk:debug' {
+        Assert-DependenciesInstalled
+        Write-Host '同步并构建 debug APK（需要 JDK 21 与 Android SDK）...' -ForegroundColor Cyan
+        Invoke-Pnpm -PnpmArgs @('run', 'mobile:apk:debug')
+        Write-Host 'APK 输出：flappybird-monorepo/apps/mobile/android/app/build/outputs/apk/debug/app-debug.apk' -ForegroundColor Green
     }
 }
