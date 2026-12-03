@@ -17,7 +17,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `packages/game/assets/`：游戏素材 PNG（小鸟三帧、管道、地面、云、天空、城市），由脚本生成、文件入库，可用任意像素画工具直接修改。
 - `apps/desktop/assets/`：应用图标（`icon.png` / `icon.ico` / `icon-256.png`）。
 - `scripts/`：`generate-assets.py`（生成游戏素材）、`generate-icons.py`（生成应用图标）。
-- `docs/screenshots/`：界面截图（README 引用）。
+- `docs/`（仓库根）：界面截图（`docs/screenshots/`，README 引用）与爱发电赞助二维码。
 
 ## 常用命令
 
