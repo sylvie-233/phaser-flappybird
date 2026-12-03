@@ -1,0 +1,33 @@
+{
+  "name": "@flappy/web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "像素小鸟 Web 端（Vite + React + Phaser）",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "clean": "rimraf dist .turbo",
+    "lint": "eslint . --max-warnings 0"
+  },
+  "dependencies": {
+    "@flappy/game": "workspace:*",
+    "@flappy/ui": "workspace:*",
+    "phaser": "^4.2.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@flappy/eslint-config": "workspace:*",
+    "@flappy/tsconfig": "workspace:*",
+    "@types/react": "^19.0.7",
+    "@types/react-dom": "^19.0.3",
+    "@vitejs/plugin-react": "^6.3.0",
+    "eslint": "^9.18.0",
+    "rimraf": "^6.0.1",
+    "typescript": "^5.7.3",
+    "vite": "^8.3.8"
+  }
+}
