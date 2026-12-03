@@ -18,10 +18,20 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `apps/desktop/assets/`：应用图标（`icon.png` / `icon.ico` / `icon-256.png`）。
 - `scripts/`：`generate-assets.py`（生成游戏素材）、`generate-icons.py`（生成应用图标）。
 - `docs/`（仓库根）：界面截图（`docs/screenshots/`，README 引用）与爱发电赞助二维码。
+- 根目录 `manage.ps1`：PowerShell 7 本地运维脚本，封装 install / dev / build / make / test / 素材生成等操作（`pwsh ./manage.ps1 status` 查看环境状态）。
 
 ## 常用命令
 
-在 `flappybird-monorepo/` 下执行：
+根目录 `manage.ps1` 封装了下列常用操作（推荐入口）：
+
+```powershell
+pwsh ./manage.ps1 status         # 环境 / 依赖 / 产物状态
+pwsh ./manage.ps1 install|dev|dev:desktop
+pwsh ./manage.ps1 build|build:web|build:desktop|make|preview
+pwsh ./manage.ps1 test|typecheck|lint|clean|assets|icons
+```
+
+也可以直接在 `flappybird-monorepo/` 下执行：
 
 ```bash
 pnpm install                    # .npmrc 已配置国内镜像（npm 源 + electron_mirror）

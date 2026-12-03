@@ -47,6 +47,8 @@ pnpm dev:desktop    # 桌面端开发
 | `pnpm make` | NSIS 安装包（仅 Windows）→ `apps/desktop/out/make/nsis/` |
 | `pnpm test` / `pnpm typecheck` / `pnpm lint` | 单测 / 类型检查 / ESLint |
 
+也可以使用根目录运维脚本：`pwsh ./manage.ps1 dev`（支持 `install / build / make / preview / assets / icons` 等子命令，`pwsh ./manage.ps1 status` 查看环境状态）。
+
 操作：空格 / ↑ / 点击画布拍翅，`P` 暂停，`M` 静音，`R` 结算界面快速重开，`Enter` 开始 / 重开。
 
 ## 目录结构
@@ -65,6 +67,7 @@ phaser-flappybird/
 │   └── scripts/              # 素材 / 图标生成脚本
 ├── docs/                     # 界面截图与赞助二维码
 ├── CLAUDE.md                 # 开发指引（架构、约定与注意事项）
+├── manage.ps1                # 本地运维脚本（开发 / 构建 / 打包 / 素材生成）
 └── README.md
 ```
 
