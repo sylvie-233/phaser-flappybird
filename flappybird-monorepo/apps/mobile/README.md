@@ -1,12 +1,13 @@
 # @flappy/mobile · Android 端（Capacitor）
 
-用 Capacitor 8 把 `@flappy/web` 的构建产物封装为 Android 应用。**不要在移动端重复实现界面**，游戏与 UI 全部复用 `packages/*` 与 `apps/web`。
+用 Capacitor 9 把 `@flappy/web` 的构建产物封装为 Android 应用。**不要在移动端重复实现界面**，游戏与 UI 全部复用 `packages/*` 与 `apps/web`。
 
 ## 前置要求
 
-- Node.js ≥ 22（Capacitor 8 CLI 要求；仓库其余部分 ≥ 20.11）、pnpm ≥ 10
-- **JDK 21**（Capacitor 8 / AGP 要求）
+- Node.js ≥ 24（Capacitor 9 CLI 要求；仓库其余部分 ≥ 20.11）、pnpm ≥ 10
+- **JDK 17+（建议 21）**（AGP 9 / Gradle 9 要求；Android Studio 自带的 JBR 即可）
 - **Android Studio**（含 Android SDK 与模拟器或真机 USB 调试）
+- 设备 / 模拟器需 Android 8.0+（模板 minSdk 26，compileSdk / targetSdk 37）
 
 ## 常用命令
 

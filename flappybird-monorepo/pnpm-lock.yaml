@@ -85,18 +85,18 @@ importers:
   apps/mobile:
     dependencies:
       '@capacitor/android':
-        specifier: ^8.0.0
-        version: 8.6.3(@capacitor/core@8.6.3)
+        specifier: ^9.0.0
+        version: 9.0.0(@capacitor/core@9.0.0)
       '@capacitor/core':
-        specifier: ^8.0.0
-        version: 8.6.3
+        specifier: ^9.0.0
+        version: 9.0.0
     devDependencies:
       '@capacitor/assets':
         specifier: ^4.0.0
         version: 4.0.0(@types/node@22.20.7)
       '@capacitor/cli':
-        specifier: ^8.0.0
-        version: 8.6.3
+        specifier: ^9.0.0
+        version: 9.0.0
       '@flappy/eslint-config':
         specifier: workspace:*
         version: link:../../packages/eslint-config
@@ -297,23 +297,23 @@ packages:
     resolution: {integrity: sha512-GZdcaU9RV2Gn9SAg1hcsSoQ4nIWZfutPqIvxayUYsOzfBPJioJ+aQIXnMJiGDz+35Gg2pskkPxioYnSblPELEw==}
     engines: {node: '>=18'}
 
-  '@capacitor/android@8.6.3':
-    resolution: {integrity: sha512-hTRLGYBUr7UoFSvn+1dnTwgPV7q0FgcTAVA6Y2i0wYzEkq3vR3oSaIs6ERO8WiqeIAupbbL74iG3OwM7BA1bcQ==}
+  '@capacitor/android@9.0.0':
+    resolution: {integrity: sha512-Utw6UPfVUytTRgcaN7ijBci8YJGLqQnzpvfYIvmSwjm/3h4i9AHoUNlae+rlCoDbgXfVTYpoCkH9Z+hthLZDmQ==}
     peerDependencies:
-      '@capacitor/core': ^8.6.0
+      '@capacitor/core': ^9.0.0
 
   '@capacitor/assets@4.0.0':
     resolution: {integrity: sha512-6fi6bYunaawAZ9kkbJheB1Kon7AbqS3AYblQ2ocAnHGyO7YQX3gsgcH7hptklrpbcLT8B6KMyuBZqfDgChCyrw==}
     engines: {node: '>=20.9.0'}
     hasBin: true
 
-  '@capacitor/cli@8.6.3':
-    resolution: {integrity: sha512-HBZ5mb9CNv5TzEW+vjB3aWKi7JIZRb7ExxsVaH/OLd19qXlarWxc2vUXAKtM6Zl2LmTb/rX8hN1q1BvwO7gb7w==}
-    engines: {node: '>=22.0.0'}
+  '@capacitor/cli@9.0.0':
+    resolution: {integrity: sha512-TrhLREreSMRntQeQd2vNJRgj8JkI6oELhjvSYQihA9Otjek76gd+gbG248+xKUBXwb0q6YDm+eRceC+KnFDbIg==}
+    engines: {node: '>=24.0.0'}
     hasBin: true
 
-  '@capacitor/core@8.6.3':
-    resolution: {integrity: sha512-WJ/DM2OTriEED5sI4jUyJU0NL3QJ/YenS2+SepW/nghMA5ixFJhm8NqGWdqDYYg+eRtJkjD8PcXtIxy4zTP0PA==}
+  '@capacitor/core@9.0.0':
+    resolution: {integrity: sha512-LbXWyB/KpqpKUxabIkhEK7KRjkNXaX8IBwm5zQyCpDbL2FAS6XNGmfyoSl+X6Mg4+z5XUYJXWYO3GAVx5QZRMQ==}
 
   '@electron-forge/cli@8.0.1':
     resolution: {integrity: sha512-zbkmgt7vtL8OBY7YDwVizhCfAHJLpmQtA35iOKGWPpLWRZbGADVyIUZz3QZrbc2V81/BkrBerURIBXdd/fnyhQ==}
@@ -1228,6 +1228,11 @@ packages:
   agent-base@7.1.4:
     resolution: {integrity: sha512-MnA+YT8fwfJPgBx3m60MNqakm30XOkyIoH1y6huTQvC0PwZG7ki8NacLBcrPbNoo8vEZy7Jpuk7+jMO+CUovTQ==}
     engines: {node: '>= 14'}
+
+  agent-cli-detector@0.1.8:
+    resolution: {integrity: sha512-o9iM2eTePg7zrZQNoC80Dgljvz53u6MT0EPeBshRKipEl2K3825mthxQCGsYkHob7pFZ/VCwKXMJJ5qa8Z44EA==}
+    engines: {node: '>=18.18'}
+    hasBin: true
 
   ajv@6.15.0:
     resolution: {integrity: sha512-fgFx7Hfoq60ytK2c7DhnF8jIvzYgOMxfugjLOSMHjLIPgenqa7S7oaagATUq99mV6IYvN2tRmC0wnTYX6iPbMw==}
@@ -3482,9 +3487,9 @@ snapshots:
       ansi-styles: 6.2.3
       is-fullwidth-code-point: 5.1.0
 
-  '@capacitor/android@8.6.3(@capacitor/core@8.6.3)':
+  '@capacitor/android@9.0.0(@capacitor/core@9.0.0)':
     dependencies:
-      '@capacitor/core': 8.6.3
+      '@capacitor/core': 9.0.0
 
   '@capacitor/assets@4.0.0(@types/node@22.20.7)':
     dependencies:
@@ -3505,11 +3510,12 @@ snapshots:
       - encoding
       - supports-color
 
-  '@capacitor/cli@8.6.3':
+  '@capacitor/cli@9.0.0':
     dependencies:
       '@ionic/cli-framework-output': 2.2.8
       '@ionic/utils-subprocess': 3.0.1
       '@ionic/utils-terminal': 2.3.5
+      agent-cli-detector: 0.1.8
       commander: 12.1.0
       debug: 4.4.3
       env-paths: 2.2.1
@@ -3528,7 +3534,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@capacitor/core@8.6.3':
+  '@capacitor/core@9.0.0':
     dependencies:
       tslib: 2.9.1
 
@@ -4514,6 +4520,8 @@ snapshots:
   acorn@8.19.0: {}
 
   agent-base@7.1.4: {}
+
+  agent-cli-detector@0.1.8: {}
 
   ajv@6.15.0:
     dependencies:

@@ -33,7 +33,7 @@
 - **游戏世界**：Phaser 4（`Scale.FIT` 288×512 逻辑分辨率，`pixelArt`）
 - **UI**：React 19、`useSyncExternalStore`、手写像素风 CSS
 - **桌面端**：Electron 45、Electron Forge 8（Vite 插件）、NSIS 简体中文安装向导
-- **移动端**：Capacitor 8（Android），复用 Web 构建产物
+- **移动端**：Capacitor 9（Android），复用 Web 构建产物，打包图标与闪屏程序化生成
 - **Web**：Vite 8
 - **共享包**：`@flappy/types`、`@flappy/core`（tsup → dist）、`@flappy/game` / `@flappy/ui`（源码直出）
 - **工程**：pnpm workspace + Turborepo、TypeScript strict、Vitest、ESLint 9、Prettier
@@ -45,11 +45,11 @@ cd flappybird-monorepo
 pnpm install        # .npmrc 已配置国内镜像（npm 源 + Electron 二进制）
 pnpm dev            # Web 开发 → http://localhost:5173
 pnpm dev:desktop    # 桌面端开发
-pnpm mobile:sync    # 构建并同步 Android 工程（移动端需 Node ≥ 22）
+pnpm mobile:sync    # 构建并同步 Android 工程（需 Node ≥ 24）
 pnpm mobile:android # 同步后打开 Android Studio
 ```
 
-移动端出包需要 **JDK 21** 与 **Android Studio / Android SDK**；仿真器（如雷电）可直接 `adb install` debug APK 测试。
+移动端出包需要 **Node ≥ 24**、**JDK 17+（建议 21）** 与 **Android Studio / Android SDK**（minSdk 26，需 Android 8.0+，雷电 9 即可）；仿真器可直接 `adb install` debug APK 测试。
 
 常用命令：
 

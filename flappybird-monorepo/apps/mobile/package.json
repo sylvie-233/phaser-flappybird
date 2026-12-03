@@ -2,7 +2,7 @@
   "name": "@flappy/mobile",
   "version": "1.0.0",
   "private": true,
-  "description": "像素小鸟 Android 端（Capacitor 8 封装 @flappy/web 构建产物）",
+  "description": "像素小鸟 Android 端（Capacitor 9 封装 @flappy/web 构建产物）",
   "scripts": {
     "sync": "cap sync android",
     "open": "cap open android",
@@ -14,12 +14,12 @@
     "lint": "eslint . --max-warnings 0"
   },
   "dependencies": {
-    "@capacitor/android": "^8.0.0",
-    "@capacitor/core": "^8.0.0"
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/core": "^9.0.0"
   },
   "devDependencies": {
     "@capacitor/assets": "^4.0.0",
-    "@capacitor/cli": "^8.0.0",
+    "@capacitor/cli": "^9.0.0",
     "@flappy/eslint-config": "workspace:*",
     "@flappy/tsconfig": "workspace:*",
     "@types/node": "^22.10.5",
