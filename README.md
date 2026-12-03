@@ -1,12 +1,12 @@
 # 像素小鸟 · Flappy Bird
 
-> React + Phaser 4 + Electron 的 Flappy Bird。游戏世界由 Phaser 渲染、UI 由 React 渲染，核心玩法逻辑独立为无渲染依赖的包；一套代码同时构建 Web 与桌面端。
+> React + Phaser 4 + Electron 的 Flappy Bird。游戏世界由 Phaser 渲染、UI 由 React 渲染，核心玩法逻辑独立为无渲染依赖的包；一套代码同时构建 Web、桌面与 Android 三端。
 
 ![游玩界面](docs/screenshots/gameplay.png)
 
 ## 功能特性
 
-- **双端同源**：Web（Vite 静态站点）与 Desktop（Electron + NSIS 安装包）共享全部游戏与 UI 代码。
+- **三端同源**：Web（Vite 静态站点）、Desktop（Electron + NSIS 安装包）与 Android（Capacitor 9）共享全部游戏、UI 与共享包代码。
 - **移动端**：竖屏触控与安全区适配，`apps/mobile` 提供 Capacitor 8 Android 工程（复用 Web 构建产物），可直接打包 APK。
 - **分层架构**：`@flappy/core` 确定性模拟内核、`@flappy/game` Phaser 表现层、`@flappy/ui` React 覆盖层，经 `GameBridge` 双向通信，互不直接依赖。
 - **像素素材**：小鸟三帧 / 管道 / 地面 / 云 / 城市 / 天空为入库 PNG，可用任意像素工具替换，也可运行脚本重新生成。
