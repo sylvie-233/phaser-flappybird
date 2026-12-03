@@ -34,6 +34,7 @@ function buildWindow(): BrowserWindow {
     },
   });
 
+  // 窗口准备完毕后再显示，避免启动阶段白屏闪烁
   window.once('ready-to-show', () => {
     window.show();
   });
@@ -66,6 +67,8 @@ function buildWindow(): BrowserWindow {
   return window;
 }
 
+// 单实例锁：避免重复启动产生多个游戏窗口；
+// 第二次启动时聚焦已有窗口（Windows / macOS 通用）。
 const gotSingleInstanceLock = app.requestSingleInstanceLock();
 
 if (!gotSingleInstanceLock) {
@@ -96,6 +99,7 @@ if (!gotSingleInstanceLock) {
       app.quit();
     });
 
+  // Windows / Linux 关闭全部窗口即退出；macOS 保留进程，点击 Dock 图标时重建窗口
   app.on('window-all-closed', () => {
     if (process.platform !== 'darwin') {
       app.quit();

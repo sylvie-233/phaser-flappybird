@@ -21,23 +21,28 @@ export function createFlappyGame(
   options: FlappyGameOptions = {},
 ): Phaser.Game {
   const game = new Phaser.Game({
+    // Phaser 4 为 WebGL 渲染；画布内部分辨率固定为设计尺寸
     type: Phaser.AUTO,
     parent,
     width: GAME_WIDTH,
     height: GAME_HEIGHT,
     backgroundColor: '#71c5cf',
     transparent: options.transparent ?? false,
+    // 关闭抗锯齿 + 最近邻采样，保证像素素材放大后依然锐利
     pixelArt: true,
     roundPixels: true,
+    // 音效由 SoundManager（WebAudio）实时合成，关闭 Phaser 内置音频系统
     audio: { noAudio: true },
+    // FIT：画布按 288×512 比例整体缩放并居中，与 DOM 覆盖层（CSS aspect-ratio）对齐
     scale: {
       mode: Phaser.Scale.FIT,
       autoCenter: Phaser.Scale.CENTER_BOTH,
     },
     scene: [BootScene, GameScene],
   });
+  // 场景通过 registry 拿到同一个 GameBridge 实例（与 React 共享）
   game.registry.set('bridge', bridge);
-  // 调试钩子（可在 DevTools 控制台中检查场景对象）
+  // 调试钩子（自动化测试 / DevTools 使用，无副作用）
   (globalThis as { __flappyGame?: Phaser.Game }).__flappyGame = game;
   return game;
 }

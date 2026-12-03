@@ -1,7 +1,9 @@
 import { medalForScore } from '@flappy/core';
 import type { GameController, GameUiState, MedalTier } from '@flappy/types';
-import type { MouseEvent } from 'react';
 
+import { press } from './press';
+
+/** 奖牌等级的展示文案（none 用破折号表示未达奖牌线） */
 const MEDAL_LABEL: Record<MedalTier, string> = {
   none: '—',
   bronze: '铜牌',
@@ -10,23 +12,18 @@ const MEDAL_LABEL: Record<MedalTier, string> = {
   platinum: '白金',
 };
 
-/** 点击后主动失焦，避免按钮保持 focus 抢占空格/回车快捷键 */
-function press(action: () => void) {
-  return (event: MouseEvent<HTMLButtonElement>) => {
-    event.currentTarget.blur();
-    action();
-  };
-}
-
 export interface StartPanelProps {
   state: GameUiState;
   controller: GameController;
 }
 
+/**
+ * 开始页：标题在顶部、按钮与提示在底部，中间留白用于展示画布中的待机小鸟。
+ * 除开始按钮外整层点击穿透到画布（CSS pointer-events），实现「点击任意处开始」。
+ */
 export function StartPanel({ state, controller }: StartPanelProps) {
   return (
     <section className="start-layout" aria-label="开始游戏">
-      {/* 标题在顶部，中间留白展示画布中的待机小鸟，按钮在下方 */}
       <header className="start-layout__head">
         <h1 className="game-title">像素小鸟</h1>
         <p className="game-name">FLAPPY BIRD</p>
@@ -35,7 +32,11 @@ export function StartPanel({ state, controller }: StartPanelProps) {
         </p>
       </header>
       <footer className="start-layout__foot">
-        <button type="button" className="pixel-btn start-btn" onClick={press(() => controller.start())}>
+        <button
+          type="button"
+          className="pixel-btn start-btn"
+          onClick={press(() => controller.start())}
+        >
           开始游戏
         </button>
         <p className="panel-hint">空格 / 点击屏幕 拍翅</p>
@@ -49,6 +50,7 @@ export interface PausePanelProps {
   controller: GameController;
 }
 
+/** 暂停面板：继续 / 重新开始 / 返回主页；暂停时点击画布空白处同样可以继续 */
 export function PausePanel({ controller }: PausePanelProps) {
   return (
     <section className="panel panel--pause" aria-label="已暂停">
@@ -79,6 +81,10 @@ export interface GameOverPanelProps {
   controller: GameController;
 }
 
+/**
+ * 结算面板：本局得分、历史最高、奖牌评级与「新纪录」标记。
+ * 奖牌阈值来自 @flappy/core 的 medalForScore（铜 10 / 银 20 / 金 30 / 白金 40）。
+ */
 export function GameOverPanel({ state, controller }: GameOverPanelProps) {
   const medal = medalForScore(state.score);
   return (

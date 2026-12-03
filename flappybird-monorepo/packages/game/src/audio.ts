@@ -18,6 +18,19 @@ export class SoundManager {
     }
   }
 
+  /**
+   * 释放音频资源（场景销毁 / 热更新时调用）。
+   * AudioContext 属于浏览器级资源，不主动 close 会在反复挂载时累积。
+   */
+  dispose(): void {
+    const ctx = this.ctx;
+    this.ctx = null;
+    this.master = null;
+    if (ctx && ctx.state !== 'closed') {
+      void ctx.close().catch(() => undefined);
+    }
+  }
+
   play(name: SoundName): void {
     if (this.muted) {
       return;

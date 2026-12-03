@@ -482,3 +482,17 @@ body {
     0 2px 0 #cdb98a,
     0 4px 0 rgba(24, 12, 2, 0.25);
 }
+
+/* ---------- 可访问性：尊重系统「减少动态效果」设置 ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .score-hud,
+  .new-best {
+    animation: none;
+  }
+
+  .pixel-btn {
+    transition: none;
+  }
+}
