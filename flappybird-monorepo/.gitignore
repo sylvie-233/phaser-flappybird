@@ -1,0 +1,9 @@
+node_modules/
+.trash-node-modules/
+dist/
+out/
+.vite/
+.turbo/
+coverage/
+*.log
+.DS_Store
