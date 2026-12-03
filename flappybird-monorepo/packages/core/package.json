@@ -1,0 +1,35 @@
+{
+  "name": "@flappy/core",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "像素小鸟核心模拟内核：与渲染框架无关的确定性物理、管道、计分与碰撞逻辑",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts --clean",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "clean": "rimraf dist .turbo",
+    "lint": "eslint . --max-warnings 0"
+  },
+  "dependencies": {
+    "@flappy/types": "workspace:*"
+  },
+  "devDependencies": {
+    "@flappy/eslint-config": "workspace:*",
+    "@flappy/tsconfig": "workspace:*",
+    "eslint": "^9.18.0",
+    "rimraf": "^6.0.1",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.3",
+    "vitest": "^5.1.2"
+  }
+}
