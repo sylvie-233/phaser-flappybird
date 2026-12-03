@@ -9,6 +9,14 @@ const config: ForgeConfig = {
     asar: true,
     executableName: 'FlappyBird',
     icon: path.resolve(__dirname, 'assets/icon'),
+    // @electron/packager 打包时会单独下载/缓存一份 Electron 运行时（与 pnpm 安装的 electron 不同，
+    // 缓存位于 %LOCALAPPDATA%\electron\Cache）。这里固定国内镜像，避免首次打包卡在下载阶段；
+    // 缓存建立后后续打包会明显变快。
+    download: {
+      mirrorOptions: {
+        mirror: 'https://npmmirror.com/mirrors/electron/',
+      },
+    },
     // Forge 的 Vite 插件默认只把 .vite 目录打进 asar，
     // 窗口图标通过 extraResource 复制到 resources/ 下供主进程使用。
     extraResource: [path.resolve(__dirname, 'assets/icon.png')],
